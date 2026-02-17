@@ -1,0 +1,6 @@
+backend/hf_cache/
+backend/data/
+backend/__pycache__/
+backend/*.pyc
+**/__pycache__/
+**/*.pyc
