@@ -22,3 +22,4 @@ db = FAISS.from_documents(chunks, embeddings)
 
 db.save_local(DB_DIR)
 print("PDFs indexed into vectorstore!")
+
