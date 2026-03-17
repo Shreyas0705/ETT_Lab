@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Study Buddy</title>
+  <style>
+    :root {
+      --bg: #f7f4ef;
+      --card: #ffffff;
+      --accent: #2b6cb0;
+      --text: #1f2937;
+      --muted: #6b7280;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Georgia", "Times New Roman", serif;
+      color: var(--text);
+      background: radial-gradient(circle at top left, #fff4e6, var(--bg));
+    }
+    header {
+      padding: 32px 20px 10px;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 8px; font-size: 32px; }
+    header p { margin: 0; color: var(--muted); }
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    input[type="file"], textarea, input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    button {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .status { color: var(--muted); font-size: 14px; margin-top: 8px; }
+    .answer {
+      white-space: pre-wrap;
+      background: #f3f6fb;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+    @media (min-width: 768px) {
+      main { grid-template-columns: 1fr 1fr; }
+      .full { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AI Study Buddy</h1>
+    <p>Upload engineering PDFs and ask questions. Answers come only from your documents.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1) Upload PDFs</h2>
+      <input id="pdfFiles" type="file" accept="application/pdf" multiple />
+      <div class="row" style="margin-top: 10px;">
+        <button id="uploadBtn">Upload</button>
+      </div>
+      <progress id="uploadProgress" value="0" max="100" style="width: 100%; margin-top: 10px;"></progress>
+      <div id="uploadStatus" class="status"></div>
+    </section>
+
+    <section class="card">
+      <h2>2) Ask a Question</h2>
+      <input id="questionInput" type="text" placeholder="e.g., What is the definition of stress in materials?" />
+      <div class="row" style="margin-top: 10px;">
+        <button id="askBtn">Ask</button>
+      </div>
+      <div id="answer" class="answer"></div>
+    </section>
+
+    <section class="card full">
+      <h2>Tips</h2>
+      <ul>
+        <li>Upload multiple PDFs at once for broader coverage.</li>
+        <li>Be specific in your question for better retrieval.</li>
+        <li>If the answer is missing, the system will say so.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
